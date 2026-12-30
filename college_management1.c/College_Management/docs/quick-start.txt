@@ -1,0 +1,10 @@
+1. Extract the ZIP and open College_Management_Backend.
+2. Read README.md. For MySQL: create a private empty college_lab DB and app user.
+3. Set CMS_DB_HOST, CMS_DB_PORT, CMS_DB_NAME, CMS_DB_USER, CMS_DB_PASSWORD.
+4. make mysql
+5. ./build/college_mysql init
+6. ./build/college_mysql demo
+7. ./build/college_mysql verify
+8. ./build/college_mysql module-test all
+SQLite local test: make test (requires SQLite runtime/development library).
+No graphical interface is included.

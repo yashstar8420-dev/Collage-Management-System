@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build College Management",
+      "type": "shell",
+      "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "args": [
+        "-g",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-I${workspaceFolder}/include",
+        "${workspaceFolder}/src/main.c",
+        "-o",
+        "${workspaceFolder}/build/college_management.exe"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

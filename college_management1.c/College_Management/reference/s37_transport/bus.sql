@@ -1,0 +1,8 @@
+-- Module 37: Transport Passes. Shared college_lab schema fragment.
+-- Do not execute this independently: use root sql/setup.sql or sql/setup_sqlite.sql
+-- to initialize all tables in foreign-key dependency order.
+CREATE TABLE IF NOT EXISTS routes (id INT AUTO_INCREMENT PRIMARY KEY, label VARCHAR(100) NOT NULL, direction VARCHAR(20) NOT NULL, UNIQUE(label,direction)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS stops (id INT AUTO_INCREMENT PRIMARY KEY, route_id INT NOT NULL, position INT NOT NULL CHECK(position>0), name VARCHAR(100) NOT NULL, dep_time VARCHAR(8) NOT NULL, UNIQUE(route_id,position), FOREIGN KEY (route_id) REFERENCES routes(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS trips (id INT AUTO_INCREMENT PRIMARY KEY, route_id INT NOT NULL, vehicle VARCHAR(64) NOT NULL, term VARCHAR(32) NOT NULL, capacity INT NOT NULL CHECK(capacity>0), UNIQUE(route_id,vehicle,term), FOREIGN KEY (route_id) REFERENCES routes(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS passes (id INT AUTO_INCREMENT PRIMARY KEY, trip_id INT NOT NULL, student_id INT NOT NULL, stop_id INT NOT NULL, seat INT, requested_at DATETIME DEFAULT CURRENT_TIMESTAMP, status VARCHAR(20) NOT NULL, UNIQUE(trip_id,student_id), UNIQUE(trip_id,seat), FOREIGN KEY (trip_id) REFERENCES trips(id), FOREIGN KEY (student_id) REFERENCES students(id), FOREIGN KEY (stop_id) REFERENCES stops(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS pass_history (id INT AUTO_INCREMENT PRIMARY KEY, pass_id INT NOT NULL, detail VARCHAR(255) NOT NULL, at_time DATETIME DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (pass_id) REFERENCES passes(id)) ENGINE=InnoDB;

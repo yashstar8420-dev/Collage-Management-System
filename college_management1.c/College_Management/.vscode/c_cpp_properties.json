@@ -1,0 +1,11 @@
+{
+  "configurations": [
+    {
+      "name": "College C11",
+      "includePath": ["${workspaceFolder}/include", "${workspaceFolder}/src", "${workspaceFolder}/tests"],
+      "defines": ["CMS_DYNAMIC_SQLITE"],
+      "cStandard": "c11"
+    }
+  ],
+  "version": 4
+}

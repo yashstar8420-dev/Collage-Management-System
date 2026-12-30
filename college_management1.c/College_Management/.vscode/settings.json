@@ -1,0 +1,4 @@
+{
+  "files.associations": {"*.h": "c"},
+  "C_Cpp.default.cStandard": "c11"
+}

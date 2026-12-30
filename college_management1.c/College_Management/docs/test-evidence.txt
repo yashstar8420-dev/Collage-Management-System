@@ -1,0 +1,420 @@
+UPDATED MODULE-ID VERIFICATION — 2026-12-18
+Public module IDs are now 1 through 21 across the terminal menu, campus routing, permissions, report dispatch, SQL constraints/seeds, and module test runner.
+Validation performed in this environment:
+  make local: PASS (C11, -Wall -Wextra; no compiler diagnostics)
+  make test-local: PASS
+  Integration journey: 247 checks, 0 failures
+  Module-local suites: 21 of 21 passed, 105 checks
+
+The historical evidence below was produced before the module-ID renumbering and is retained as a historical log, not as the current verification result.
+
+VS Code release — actual Linux tests
+Dynamic SQLite build: make local
+Full fresh database launcher: sh scripts/run-local.sh tests
+
+cc -Iinclude -Isrc -Itests -O2 -g -std=c11 -Wall -Wextra -DCMS_DYNAMIC_SQLITE src/main.c src/common.c src/db.c src/sqlite_dynamic.c src/terminal.c src/reports.c reference/s21_campus/campus_core.c reference/s21_campus/campus_flow.c reference/s21_campus/campus_reports.c reference/s21_campus/campus_test.c reference/s22_accounts/account_core.c reference/s22_accounts/account_flow.c reference/s22_accounts/account_reports.c reference/s22_accounts/account_seed.c reference/s22_accounts/account_test.c reference/s23_students/student_core.c reference/s23_students/student_flow.c reference/s23_students/student_reports.c reference/s23_students/student_test.c reference/s24_faculty/faculty_core.c reference/s24_faculty/faculty_flow.c reference/s24_faculty/faculty_reports.c reference/s24_faculty/faculty_test.c reference/s25_departments/unit_core.c reference/s25_departments/unit_reports.c reference/s25_departments/unit_test.c reference/s26_courses/course_core.c reference/s26_courses/course_flow.c reference/s26_courses/course_reports.c reference/s26_courses/course_test.c reference/s27_admissions/admit_core.c reference/s27_admissions/admit_reports.c reference/s27_admissions/admit_test.c reference/s28_reg/reg_core.c reference/s28_reg/reg_flow.c reference/s28_reg/reg_reports.c reference/s28_reg/reg_test.c reference/s29_attendance/attendance_core.c reference/s29_attendance/attendance_reports.c reference/s29_attendance/attendance_test.c reference/s30_exams/exam_core.c reference/s30_exams/exam_reports.c reference/s30_exams/exam_test.c reference/s31_marks/marks_core.c reference/s31_marks/marks_reports.c reference/s31_marks/marks_test.c reference/s32_results/result_core.c reference/s32_results/result_reports.c reference/s32_results/result_test.c reference/s33_fees/fees_core.c reference/s33_fees/fees_flow.c reference/s33_fees/fees_reports.c reference/s33_fees/fees_test.c reference/s34_award/award_core.c reference/s34_award/award_reports.c reference/s34_award/award_test.c reference/s35_library/library_core.c reference/s35_library/library_reports.c reference/s35_library/library_test.c reference/s36_hostel/hostel_core.c reference/s36_hostel/hostel_reports.c reference/s36_hostel/hostel_test.c reference/s37_transport/bus_core.c reference/s37_transport/bus_reports.c reference/s37_transport/bus_test.c reference/s38_career/career_core.c reference/s38_career/career_legacy_adapter.c reference/s38_career/career_reports.c reference/s38_career/career_test.c reference/s39_event/event_core.c reference/s39_event/event_flow.c reference/s39_event/event_reports.c reference/s39_event/event_test.c reference/s40_ticket/ticket_core.c reference/s40_ticket/ticket_flow.c reference/s40_ticket/ticket_reports.c reference/s40_ticket/ticket_test.c reference/s41_summary/summary_core.c reference/s41_summary/summary_reports.c reference/s41_summary/summary_test.c reference/s23_students/original/student_data.c reference/s24_faculty/original/faculty_data.c reference/s24_faculty/original/faculty_rules.c reference/s26_courses/original/course_rules.c reference/s30_exams/original/exam_rules.c reference/s38_career/original/career_rules.c tests/journey.c tests/module_runner.c -o build/college_local -ldl -lm
+Local fictional demo database: /workspace/scratch/ad77b3ef9411/vscode_release/College_Management_Backend/build/college_demo_PRENUJca.db
+PASS 001 seed_demo(d) => OK
+PASS 002 campus_login(d,&c,"demo_admin",term) => OK
+PASS 003 campus_route(d,&c,23,0,0) => OK
+PASS 004 campus_route(d,&c,33,0,0) => OK
+PASS 005 campus_resume(d,&c,&module,&target) => OK
+PASS 006 module==23
+PASS 007 campus_pin(d,&c,23,1) => OK
+PASS 008 account_status(d,c.account,"suspended") => CONFLICT
+PASS 009 unit_create(d,"CS","Computing","Block A") => OK
+PASS 010 unit_create(d,"CS","Duplicate","Block B") => CONFLICT
+PASS 011 dep>0
+PASS 012 faculty_appoint(d,"FAC1","Demo Teacher",dep,"MSc",18) => OK
+PASS 013 fac>0
+PASS 014 unit_appoint(d,dep,fac) => OK
+PASS 015 unit_close(d,dep,0) => CONFLICT
+PASS 016 course_create(d,"CS101","Data Structures",dep,16) => OK
+PASS 017 course_create(d,"CS102","Algorithms",dep,16) => OK
+PASS 018 course>0
+PASS 019 course2>0
+PASS 020 faculty_allocate(d,fac,course,term,12) => OK
+PASS 021 faculty_allocate(d,fac,course2,term,6) => OK
+PASS 022 faculty_allocate(d,fac,course2,term,1) => CONFLICT
+PASS 023 course_publish(d,course,term,100000,1,"2030-01-01","2030-12-31") => OK
+PASS 024 off>0
+PASS 025 admit_apply(d,"APP-A","Fictional A",dep,term,0) => OK
+PASS 026 appa>0
+PASS 027 admit_assign(d,appa,c.account) => CONFLICT
+PASS 028 admit_documents(d,appa,1) => OK
+PASS 029 admit_assign(d,appa,c.account) => OK
+PASS 030 admit_decide(d,appa,c.account,"accepted","qualifies","2030-12-31") => OK
+PASS 031 admit_apply(d,"APP-B","Fictional B",dep,term,1) => OK
+PASS 032 appb>0
+PASS 033 admit_assign(d,appb,c.account) => OK
+PASS 034 admit_decide(d,appb,c.account,"accepted","qualifies","2030-12-31") => OK
+PASS 035 cms_student_enroll(d,appa,"R001",2030,&a) => OK
+PASS 036 cms_student_enroll(d,appb,"R002",2030,&b) => OK
+PASS 037 cms_student_enroll(d,appb,"R999",2030,&repeat) => OK
+PASS 038 b==repeat&&a!=b
+PASS 039 student_edit(d,b,"phone","","0012345678") => OK
+PASS 040 student_edit(d,b,"phone","","999") => CONFLICT
+PASS 041 account_create(d,"student-b","student",b,0) => OK
+PASS 042 acct>0
+PASS 043 account_permit(d,acct,32,0,a) => DENIED
+PASS 044 account_permit(d,acct,32,0,b) => OK
+PASS 045 account_status(d,acct,"suspended") => OK
+PASS 046 account_permit(d,acct,32,0,b) => DENIED
+PASS 047 account_status(d,acct,"active") => OK
+PASS 048 reg_reserve(d,a,off,day,&ra) => OK
+PASS 049 reg_reserve(d,b,off,day,&rb) => WAITING
+PASS 050 reg_reserve(d,b,off,day,&repeat) => CONFLICT
+PASS 051 student_status(d,a,"archived") => CONFLICT
+PASS 052 reg_cancel(d,ra,"cancel before assessment",day) => OK
+PASS 053 VAL(d,"SELECT COUNT(*) FROM registrations WHERE id=? AND status='confirmed'",I(rb))==1
+PASS 054 confirmed_count(d,off)==1
+PASS 055 fees_assess(d,rb,&fee) => OK
+PASS 056 fees_assess(d,rb,&repeat) => OK
+PASS 057 fee==repeat&&fees_balance(d,fee)==100000
+PASS 058 course_fee(d,off,120000,day) => OK
+PASS 059 VAL(d,"SELECT agreed_fee FROM registrations WHERE id=?",I(rb))==100000
+PASS 060 fees_split(d,fee,due,bad,2) => INVALID
+PASS 061 fees_split(d,fee,due,good,2) => OK
+PASS 062 attendance_counts(d,b,off,&p,&t) => REVIEW
+PASS 063 attendance_session(d,off,dt,&sess) => OK
+PASS 064 attendance_close(d,sess,0) => CONFLICT
+PASS 065 attendance_mark(d,sess,rb,i<3?"present":"absent",NULL) => OK
+PASS 066 attendance_close(d,sess,0) => OK
+PASS 067 attendance_session(d,off,dt,&sess) => OK
+PASS 068 attendance_close(d,sess,0) => CONFLICT
+PASS 069 attendance_mark(d,sess,rb,i<3?"present":"absent",NULL) => OK
+PASS 070 attendance_close(d,sess,0) => OK
+PASS 071 attendance_session(d,off,dt,&sess) => OK
+PASS 072 attendance_close(d,sess,0) => CONFLICT
+PASS 073 attendance_mark(d,sess,rb,i<3?"present":"absent",NULL) => OK
+PASS 074 attendance_close(d,sess,0) => OK
+PASS 075 attendance_session(d,off,dt,&sess) => OK
+PASS 076 attendance_close(d,sess,0) => CONFLICT
+PASS 077 attendance_mark(d,sess,rb,i<3?"present":"absent",NULL) => OK
+PASS 078 attendance_close(d,sess,0) => OK
+PASS 079 attendance_session(d,off,"2030-02-05 09:00:00",&sess) => OK
+PASS 080 attendance_close(d,sess,1) => OK
+PASS 081 attendance_counts(d,b,off,&p,&t) => OK
+PASS 082 p==3&&t==4
+PASS 083 exam_create(d,off,"2030-03-01 10:00:00","2030-03-01 11:00:00",60,100,75) => OK
+PASS 084 exam>0
+PASS 085 exam_room(d,exam,"Room 1",30,fac) => OK
+PASS 086 faculty_unavailable(d,fac,"2030-03-01","conflicting exam") => CONFLICT
+PASS 087 exam_create(d,off,"2030-03-01 10:30:00","2030-03-01 11:30:00",60,100,75) => OK
+PASS 088 exam2>0
+PASS 089 exam_room(d,exam2,"Room 1",30,fac) => CONFLICT
+PASS 090 exam_publish(d,exam) => OK
+PASS 091 candidate>0
+PASS 092 marks_finalize(d,exam) => CONFLICT
+PASS 093 marks_enter(d,candidate,101,0) => INVALID
+PASS 094 marks_enter(d,candidate,80,0) => OK
+PASS 095 marks_finalize(d,exam) => OK
+PASS 096 result_band(d,term,0,"F") => OK
+PASS 097 result_band(d,term,70,"B") => OK
+PASS 098 result_band(d,term,85,"A") => OK
+PASS 099 result_publish(d,term) => OK
+PASS 100 VAL(d,"SELECT earned FROM results WHERE student_id=? AND status='published'",I(b))==80
+PASS 101 award_scheme(d,term,75,20000,20000) => OK
+PASS 102 scheme>0
+PASS 103 award_apply(d,scheme,b) => OK
+PASS 104 award_allocate(d,scheme) => OK
+PASS 105 award>0
+PASS 106 award_credit(d,award,fee) => OK
+PASS 107 award_credit(d,award,fee) => OK
+PASS 108 fees_balance(d,fee)==80000
+PASS 109 fees_post(d,fee,"REC-DEMO","payment",80001) => CONFLICT
+PASS 110 fees_post(d,fee,"REC-DEMO","payment",80000) => OK
+PASS 111 fees_post(d,fee,"REC-DEMO","payment",80000) => OK
+PASS 112 fees_balance(d,fee)==0
+PASS 113 career_drive(d,"Fictional Employer","Engineer","2030-12-31",term,70,dep) => OK
+PASS 114 drive>0
+PASS 115 career_apply(d,drive,b,day) => OK
+PASS 116 career_apply(d,drive,a,day) => REVIEW
+PASS 117 library_book(d,"BK1","Algorithms","Fictional Author") => OK
+PASS 118 book>0
+PASS 119 library_copy(d,book,"COPY1") => OK
+PASS 120 copy>0
+PASS 121 library_issue(d,copy,b,"2030-01-15","2030-01-22",3) => OK
+PASS 122 loan>0
+PASS 123 library_hold(d,book,a,0) => OK
+PASS 124 library_renew(d,loan,"2030-01-23") => CONFLICT
+PASS 125 library_return_copy(d,loan,"2030-01-25",500) => OK
+PASS 126 VAL(d,"SELECT fine FROM loans WHERE id=?",I(loan))==1500
+PASS 127 hostel_bed(d,"H1","101","1",0) => OK
+PASS 128 bed>0
+PASS 129 hostel_allocate(d,b,"H1",day) => OK
+PASS 130 hostel_allocate(d,a,"H1",day) => WAITING
+PASS 131 bus_route(d,"Campus Loop","outbound") => OK
+PASS 132 route>0
+PASS 133 bus_stop(d,route,1,"Gate","08:00") => OK
+PASS 134 bus_trip(d,route,"Bus 1",term,1) => OK
+PASS 135 stop>0
+PASS 136 trip>0
+PASS 137 bus_reserve(d,trip,b,stop,1) => OK
+PASS 138 bus_reserve(d,trip,a,stop,1) => CONFLICT
+PASS 139 bus_reserve(d,trip,a,stop,0) => WAITING
+PASS 140 ticket_submit(d,b,"hostel",bed,"Room light fault") => OK
+PASS 141 ticket_submit(d,b,"transport",999999,"Invalid") => INVALID
+PASS 142 ticket_submit(d,b,"transport",trip,"Route information") => OK
+PASS 143 ticket>0
+PASS 144 ticket_assign(d,ticket,c.account) => OK
+PASS 145 ticket_resolve(d,ticket,"") => INVALID
+PASS 146 ticket_resolve(d,ticket,"Light repaired") => OK
+PASS 147 event_schedule(d,"Tech Talk","Auditorium",fac,"2030-04-01 10:00:00","2030-04-01 11:00:00",1) => OK
+PASS 148 event>0
+PASS 149 event_schedule(d,"Overlap","Auditorium",fac,"2030-04-01 10:30:00","2030-04-01 11:30:00",1) => CONFLICT
+PASS 150 event_register(d,event,b) => OK
+PASS 151 event_register(d,event,a) => WAITING
+PASS 152 part>0
+PASS 153 event_check_in(d,part) => OK
+PASS 154 event_check_in(d,part) => OK
+PASS 155 attendance_counts(d,b,off,&p,&t) => OK
+PASS 156 p==3&&t==4
+PASS 157 summary_aggregate(d,term,dep,&sums) => OK
+PASS 158 sums.rows==1&&cell(&sums,0,2)==1&&cell(&sums,0,3)==1&&cell(&sums,0,4)==3&&cell(&sums,0,5)==4&&cell(&sums,0,6)==100000&&cell(&sums,0,7)==20000&&cell(&sums,0,8)==80000
+PASS 159 campus_modules_search("course",mods,21,&mod_count) => OK
+PASS 160 mod_count==1&&mods[0]==26
+PASS 161 account_right(d,c.account,"student",41,1,0) => OK
+PASS 162 account_permit(d,acct,41,0,b) => OK
+PASS 163 account_right(d,c.account,"student",41,0,0) => OK
+PASS 164 account_permit(d,acct,41,0,b) => DENIED
+PASS 165 student_find(d,"Fictional",2030,&sums) => OK
+PASS 166 sums.rows==2
+PASS 167 faculty_find(d,term,"MSc",&sums) => OK
+PASS 168 sums.rows==1&&cell(&sums,0,4)==0
+PASS 169 faculty_close(d,fac) => CONFLICT
+PASS 170 course_search(d,"Data",0,999999,0,&sums) => OK
+PASS 171 sums.rows==1&&cell(&sums,0,4)==0
+PASS 172 reg_position(d,rb,&pos) => OK
+PASS 173 pos==0
+PASS 174 fees_reconcile(d,fee,"2030-12-31",&assessed,&paid,&credit,&overdue,&balance) => OK
+PASS 175 assessed==100000&&paid==80000&&credit==20000&&balance==0&&overdue==0
+PASS 176 ticket_overdue(d,"2030-12-31 00:00:00",&sums) => OK
+PASS 177 sums.rows==1
+PASS 178 summary_preset(d,c.account,"demo-filter",term,dep,"attendance") => OK
+PASS 179 db_begin(d)
+PASS 180 RUN(d,"INSERT INTO departments(code,name,office) VALUES(?,?,?)",S("ROLLBACK"),S("Rollback test"),S("test"))
+PASS 181 !RUN(d,"INSERT INTO departments(code,name,office) VALUES(?,?,?)",S("ROLLBACK"),S("Duplicate"),S("test"))
+PASS 182 db_end(d,OK) => DB_ERROR
+PASS 183 VAL(d,"SELECT COUNT(*) FROM departments WHERE code=?",S("ROLLBACK"))==0
+PASS 184 report_module(d,m,j,&r) => OK
+PASS 185 report_module(d,m,j,&r) => OK
+PASS 186 report_module(d,m,j,&r) => OK
+PASS 187 report_module(d,m,j,&r) => OK
+PASS 188 report_module(d,m,j,&r) => OK
+PASS 189 report_module(d,m,j,&r) => OK
+PASS 190 report_module(d,m,j,&r) => OK
+PASS 191 report_module(d,m,j,&r) => OK
+PASS 192 report_module(d,m,j,&r) => OK
+PASS 193 report_module(d,m,j,&r) => OK
+PASS 194 report_module(d,m,j,&r) => OK
+PASS 195 report_module(d,m,j,&r) => OK
+PASS 196 report_module(d,m,j,&r) => OK
+PASS 197 report_module(d,m,j,&r) => OK
+PASS 198 report_module(d,m,j,&r) => OK
+PASS 199 report_module(d,m,j,&r) => OK
+PASS 200 report_module(d,m,j,&r) => OK
+PASS 201 report_module(d,m,j,&r) => OK
+PASS 202 report_module(d,m,j,&r) => OK
+PASS 203 report_module(d,m,j,&r) => OK
+PASS 204 report_module(d,m,j,&r) => OK
+PASS 205 report_module(d,m,j,&r) => OK
+PASS 206 report_module(d,m,j,&r) => OK
+PASS 207 report_module(d,m,j,&r) => OK
+PASS 208 report_module(d,m,j,&r) => OK
+PASS 209 report_module(d,m,j,&r) => OK
+PASS 210 report_module(d,m,j,&r) => OK
+PASS 211 report_module(d,m,j,&r) => OK
+PASS 212 report_module(d,m,j,&r) => OK
+PASS 213 report_module(d,m,j,&r) => OK
+PASS 214 report_module(d,m,j,&r) => OK
+PASS 215 report_module(d,m,j,&r) => OK
+PASS 216 report_module(d,m,j,&r) => OK
+PASS 217 report_module(d,m,j,&r) => OK
+PASS 218 report_module(d,m,j,&r) => OK
+PASS 219 report_module(d,m,j,&r) => OK
+PASS 220 report_module(d,m,j,&r) => OK
+PASS 221 report_module(d,m,j,&r) => OK
+PASS 222 report_module(d,m,j,&r) => OK
+PASS 223 report_module(d,m,j,&r) => OK
+PASS 224 report_module(d,m,j,&r) => OK
+PASS 225 report_module(d,m,j,&r) => OK
+PASS 226 report_module(d,m,j,&r) => OK
+PASS 227 report_module(d,m,j,&r) => OK
+PASS 228 report_module(d,m,j,&r) => OK
+PASS 229 report_module(d,m,j,&r) => OK
+PASS 230 report_module(d,m,j,&r) => OK
+PASS 231 report_module(d,m,j,&r) => OK
+PASS 232 report_module(d,m,j,&r) => OK
+PASS 233 report_module(d,m,j,&r) => OK
+PASS 234 report_module(d,m,j,&r) => OK
+PASS 235 report_module(d,m,j,&r) => OK
+PASS 236 report_module(d,m,j,&r) => OK
+PASS 237 report_module(d,m,j,&r) => OK
+PASS 238 report_module(d,m,j,&r) => OK
+PASS 239 report_module(d,m,j,&r) => OK
+PASS 240 report_module(d,m,j,&r) => OK
+PASS 241 report_module(d,m,j,&r) => OK
+PASS 242 report_module(d,m,j,&r) => OK
+PASS 243 report_module(d,m,j,&r) => OK
+PASS 244 report_module(d,m,j,&r) => OK
+PASS 245 report_module(d,m,j,&r) => OK
+PASS 246 report_module(d,m,j,&r) => OK
+PASS 247 c.depth==0&&c.account==0
+Journey passed: 247 checks, 0 failures.
+Restart verification: confirmed=1 attendance=3/4 assessed=1000 credited=200 collected=800
+1	CS	1	1	3	4	100000	20000	80000	1	0
+PASS module 21: 5 checks
+PASS module 22: 5 checks
+PASS module 23: 5 checks
+PASS module 24: 5 checks
+PASS module 25: 5 checks
+PASS module 26: 5 checks
+PASS module 27: 5 checks
+PASS module 28: 5 checks
+PASS module 29: 5 checks
+PASS module 30: 5 checks
+PASS module 31: 5 checks
+PASS module 32: 5 checks
+PASS module 33: 5 checks
+PASS module 34: 5 checks
+PASS module 35: 5 checks
+PASS module 36: 5 checks
+PASS module 37: 5 checks
+PASS module 38: 5 checks
+PASS module 39: 5 checks
+PASS module 40: 5 checks
+PASS module 41: 5 checks
+Module suite: 21 of 21 requested modules passed; 105 checks.
+
+Terminal smoke test: menu → module 28 → report 1 → back → summary → quit
+make: Nothing to be done for 'local'.
+
+COLLEGE MANAGEMENT SYSTEM - MODULES 21-41
+----------------------------------------------------
+21  Application & integration
+22  User management
+23  Student records
+24  Faculty records
+25  Departments
+26  Course catalogue
+27  Admissions
+28  Course registration
+29  Attendance
+30  Examination planning
+31  Marks management
+32  Results & rankings
+33  Fee ledger
+34  Scholarships
+35  Library circulation
+36  Hostel accommodation
+37  Transport passes
+38  Placement drives
+39  Campus events
+40  Complaint desk
+41  College reports
+----------------------------------------------------
+Select a module number to view its reports.
+S - College summary | T - Run module checks | Q - Exit
+Select: 
+Module 28: Course registration
+1 - Registration occupancy
+2 - Waitlist counts
+3 - Cancellations by term
+0 - Back
+Report: 
+Module 28: Course registration | Registration occupancy
+1 | 1 | 1
+Rows: 1
+
+Module 28: Course registration
+1 - Registration occupancy
+2 - Waitlist counts
+3 - Cancellations by term
+0 - Back
+Report: 
+COLLEGE MANAGEMENT SYSTEM - MODULES 21-41
+----------------------------------------------------
+21  Application & integration
+22  User management
+23  Student records
+24  Faculty records
+25  Departments
+26  Course catalogue
+27  Admissions
+28  Course registration
+29  Attendance
+30  Examination planning
+31  Marks management
+32  Results & rankings
+33  Fee ledger
+34  Scholarships
+35  Library circulation
+36  Hostel accommodation
+37  Transport passes
+38  Placement drives
+39  Campus events
+40  Complaint desk
+41  College reports
+----------------------------------------------------
+Select a module number to view its reports.
+S - College summary | T - Run module checks | Q - Exit
+Select: Term [DEMO-2030]: department ID | department code | confirmed registrations | distinct students | present | sessions | assessed (paise) | credits (paise) | payments (paise) | published results | placements
+1 | CS | 1 | 1 | 3 | 4 | 100000 | 20000 | 80000 | 1 | 0
+Rows: 1
+
+COLLEGE MANAGEMENT SYSTEM - MODULES 21-41
+----------------------------------------------------
+21  Application & integration
+22  User management
+23  Student records
+24  Faculty records
+25  Departments
+26  Course catalogue
+27  Admissions
+28  Course registration
+29  Attendance
+30  Examination planning
+31  Marks management
+32  Results & rankings
+33  Fee ledger
+34  Scholarships
+35  Library circulation
+36  Hostel accommodation
+37  Transport passes
+38  Placement drives
+39  Campus events
+40  Complaint desk
+41  College reports
+----------------------------------------------------
+Select a module number to view its reports.
+S - College summary | T - Run module checks | Q - Exit
+Select: 
+Static SQLite regression test: make sqlite SQLITE_LIBS=-l:libsqlite3.so.0 && sh tests/run.sh
+Journey passed: 247 checks, 0 failures.
+Restart verification: confirmed=1 attendance=3/4 assessed=1000 credited=200 collected=800
+1	CS	1	1	3	4	100000	20000	80000	1	0
+PASS module 21: 5 checks
+PASS module 22: 5 checks
+PASS module 23: 5 checks
+PASS module 24: 5 checks
+PASS module 25: 5 checks
+PASS module 26: 5 checks
+PASS module 27: 5 checks
+PASS module 28: 5 checks
+PASS module 29: 5 checks
+PASS module 30: 5 checks
+PASS module 31: 5 checks
+PASS module 32: 5 checks
+PASS module 33: 5 checks
+PASS module 34: 5 checks
+PASS module 35: 5 checks
+PASS module 36: 5 checks
+PASS module 37: 5 checks
+PASS module 38: 5 checks
+PASS module 39: 5 checks
+PASS module 40: 5 checks
+PASS module 41: 5 checks
+Module suite: 21 of 21 requested modules passed; 105 checks.
+
+Windows PowerShell / MinGW and live MySQL not tested in this environment.

@@ -1,0 +1,211 @@
+{
+  "21": {
+    "folder": "reference/s21_campus",
+    "prefix": "campus",
+    "tables": [
+      "campus_pins",
+      "screen_log"
+    ],
+    "title": "Application and Integration"
+  },
+  "22": {
+    "folder": "reference/s22_accounts",
+    "prefix": "account",
+    "tables": [
+      "accounts",
+      "campus_rights",
+      "access_log"
+    ],
+    "title": "User Management"
+  },
+  "23": {
+    "folder": "reference/s23_students",
+    "prefix": "student",
+    "tables": [
+      "students",
+      "student_edits"
+    ],
+    "title": "Student Records"
+  },
+  "24": {
+    "folder": "reference/s24_faculty",
+    "prefix": "faculty",
+    "tables": [
+      "faculty",
+      "teaching",
+      "unavailable",
+      "faculty_changes"
+    ],
+    "title": "Faculty Records"
+  },
+  "25": {
+    "folder": "reference/s25_departments",
+    "prefix": "unit",
+    "tables": [
+      "departments",
+      "unit_changes",
+      "move_requests"
+    ],
+    "title": "Departments"
+  },
+  "26": {
+    "folder": "reference/s26_courses",
+    "prefix": "course",
+    "tables": [
+      "courses",
+      "offerings",
+      "fee_history"
+    ],
+    "title": "Course Catalogue"
+  },
+  "27": {
+    "folder": "reference/s27_admissions",
+    "prefix": "admit",
+    "tables": [
+      "applications",
+      "decisions"
+    ],
+    "title": "Admissions"
+  },
+  "28": {
+    "folder": "reference/s28_reg",
+    "prefix": "reg",
+    "tables": [
+      "registrations",
+      "reg_events"
+    ],
+    "title": "Course Registration"
+  },
+  "29": {
+    "folder": "reference/s29_attendance",
+    "prefix": "attendance",
+    "tables": [
+      "sessions",
+      "marks_present",
+      "attendance_edits"
+    ],
+    "title": "Attendance"
+  },
+  "30": {
+    "folder": "reference/s30_exams",
+    "prefix": "exam",
+    "tables": [
+      "exams",
+      "exam_rooms",
+      "candidates",
+      "roster_versions",
+      "roster_members"
+    ],
+    "title": "Examination Planning"
+  },
+  "31": {
+    "folder": "reference/s31_marks",
+    "prefix": "marks",
+    "tables": [
+      "scores",
+      "score_edits"
+    ],
+    "title": "Marks Management"
+  },
+  "32": {
+    "folder": "reference/s32_results",
+    "prefix": "result",
+    "tables": [
+      "grade_bands",
+      "results"
+    ],
+    "title": "Results and Rankings"
+  },
+  "33": {
+    "folder": "reference/s33_fees",
+    "prefix": "fees",
+    "tables": [
+      "assessments",
+      "instalments",
+      "fee_entries"
+    ],
+    "title": "Fee Ledger"
+  },
+  "34": {
+    "folder": "reference/s34_award",
+    "prefix": "award",
+    "tables": [
+      "schemes",
+      "awards"
+    ],
+    "title": "Scholarships"
+  },
+  "35": {
+    "folder": "reference/s35_library",
+    "prefix": "library",
+    "tables": [
+      "books",
+      "copies",
+      "loans",
+      "holds"
+    ],
+    "title": "Library Circulation"
+  },
+  "36": {
+    "folder": "reference/s36_hostel",
+    "prefix": "hostel",
+    "tables": [
+      "hostel_beds",
+      "stays",
+      "inspections"
+    ],
+    "title": "Hostel Accommodation"
+  },
+  "37": {
+    "folder": "reference/s37_transport",
+    "prefix": "bus",
+    "tables": [
+      "routes",
+      "stops",
+      "trips",
+      "passes",
+      "pass_history"
+    ],
+    "title": "Transport Passes"
+  },
+  "38": {
+    "folder": "reference/s38_career",
+    "prefix": "career",
+    "tables": [
+      "drives",
+      "drive_depts",
+      "applications_jobs",
+      "interview_slots",
+      "rounds_log",
+      "career_offers"
+    ],
+    "title": "Placement Drives"
+  },
+  "39": {
+    "folder": "reference/s39_event",
+    "prefix": "event",
+    "tables": [
+      "events",
+      "participants"
+    ],
+    "title": "Campus Events"
+  },
+  "40": {
+    "folder": "reference/s40_ticket",
+    "prefix": "ticket",
+    "tables": [
+      "tickets",
+      "responses"
+    ],
+    "title": "Complaint Desk"
+  },
+  "41": {
+    "folder": "reference/s41_summary",
+    "prefix": "summary",
+    "tables": [
+      "campus_presets",
+      "campus_runs"
+    ],
+    "title": "College Reports"
+  }
+}

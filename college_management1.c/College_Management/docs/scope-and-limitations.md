@@ -1,0 +1,26 @@
+# Scope, assumptions and remaining verification
+
+This is an integrated lab backend baseline with all 21 separate integrated module directories, shared SQL schema, shared connection and test harness. It is not a certified production/student-information system.
+
+| Area | Implemented backend | Remaining / caveat |
+|---|---|---|
+| Campus & permissions | Registry, session, navigation history, pins, role checks, denial log, rights | No GUI or unsaved-form dialogs; no real credential authentication; fine-grained service authorization is caller responsibility; no final diagnostic readiness UI |
+| Student/admissions | Documents flag, reviewers, decisions, expiry/promotion, unique conversion and roll, student edits/status/search | Per-document history and contact verification not fully modeled; no full draft-preview workflow |
+| Faculty/department/course | Shared relationships, heads, transfers, teaching limits, exam unavailability, fee snapshots, capacity and searches | No full date-based teaching calendar, head appointment date-range history or transfer approval UI; circular head/reviewer links validated in C rather than FK |
+| Registration/attendance | FIFO, seat promotion, duplicate rejection, historical roster, marking, closure, corrections, denominator | Re-registration on a cancelled pair is deliberately blocked; cancelled registrations with assessments are refused until a future explicit financial-cancellation workflow; no bulk unsaved roster undo |
+| Exam/marks/results | Conflicts, eligible seats, roster versions, score verification, corrections, grade bands, exact ratio rank | Same-day exam duration only; exams with existing marks cannot be rescheduled; correction approval is a trusted direct operation rather than an independent multi-approver workflow; score/result review edge cases need more tests |
+| Fees/scholarship | Assessment snapshot, installment split, unique credits/receipts, payment reversal, balance/reconciliation, award ordering | No full cancellation adjustment workflow; generic fee credit permits trusted internal calls; posting/reversal reports need independent audit; no full fine-payment reconciliation |
+| Library/hostel/transport | Copy loans, fine calculation, holds, bed/inspection workflow, waits, seat reservation/transfers | Library fines are a separate statement, not a fee receipt; canceled holds/passes cannot be re-requested on same pair; full hostel clearance rules and pass-history detail need expansion |
+| Placement/events/complaints | Published-result eligibility, stages/slots/offers, event capacity/check-in/certificates, validated bed/trip complaints & history | Event no-show finalization is explicit; no scheduler for time-based actions; complaint resolution report provides timestamps rather than computed mean; some report labels/date filters need enhancements |
+| Reporting | 63 runnable queries, independent aggregate by term/department, saved report preset | Not all reports have detailed date range, drill-down, configurable threshold or saved-run history; not all PDF report totals independently hand-counted |
+| Data structures | Reused student edit stack, compiled data helpers, screen descriptor array/history stack, result ranking array/bubble sort; persistent FIFO ordering via SQL | Not every PDF-required in-memory structure (arrays, doubly linked lists, queues and version lists) is reimplemented/used for every owner |
+| MySQL/Windows | MySQL prepared statement adapter, schema, Makefile, optional Docker and Windows instructions | MySQL development headers/server unavailable here, so MySQL and Windows build/run must be verified on target setup. SQLite test adapter was compiled and run. |
+
+## PDF assessment requirements
+The original brief requires 5,000 eligible **original student-authored** lines per student (105,000 for 21 students), 25 documented tests per student, and a Windows graphical workflow. Generated code is excluded from that original line-count rubric. This deliverable intentionally skips UI at the requester's direction and does not fabricate individual authorship, line-count compliance, 525 individual test cases, screenshots or partner sign-offs. The supplied automated test log records 247 integration checks and 105 module-local fixture/report checks; these are not the full course marking rubric. Students should implement and explain their own remaining requirements, and obtain instructor validation.
+
+## Operational limits
+Demo account identification by alias is intentionally simulated as specified in the brief. Use only fictional records. Use a fresh private lab schema; do not import or overwrite a real database. For real use, implement authenticated access, row-level authorization, audit policy, migration management, encryption, backup and concurrent load testing. The guard row intentionally serializes writes for simplicity rather than scaling to campus production traffic.
+
+## VS Code terminal release
+A text-only module report menu and Windows GCC build/run scripts were added. The demo drives mutations, while the menu is read/report/test-oriented, not a complete all-module CRUD interface. The Windows runtime adapter and live MySQL build are unverified on a Windows target. The POSIX dynamic SQLite path and terminal menu passed on Linux.

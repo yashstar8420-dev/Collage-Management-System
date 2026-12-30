@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: college_lab
+      MYSQL_USER: college_app
+      MYSQL_PASSWORD: ${CMS_DB_PASSWORD:?set CMS_DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - college_lab_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "--silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  backend:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      CMS_DB_HOST: db
+      CMS_DB_PORT: "3306"
+      CMS_DB_NAME: college_lab
+      CMS_DB_USER: college_app
+      CMS_DB_PASSWORD: ${CMS_DB_PASSWORD:?set CMS_DB_PASSWORD in .env}
+volumes:
+  college_lab_data:

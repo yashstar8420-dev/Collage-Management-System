@@ -1,0 +1,32 @@
+College_Management_Backend/
+  reference/ (canonical module folders)
+    s21_campus/ — Application and Integration
+    s22_accounts/ — User Management
+    s23_students/ — Student Records
+    s24_faculty/ — Faculty Records
+    s25_departments/ — Departments
+    s26_courses/ — Course Catalogue
+    s27_admissions/ — Admissions
+    s28_reg/ — Course Registration
+    s29_attendance/ — Attendance
+    s30_exams/ — Examination Planning
+    s31_marks/ — Marks Management
+    s32_results/ — Results and Rankings
+    s33_fees/ — Fee Ledger
+    s34_award/ — Scholarships
+    s35_library/ — Library Circulation
+    s36_hostel/ — Hostel Accommodation
+    s37_transport/ — Transport Passes
+    s38_career/ — Placement Drives
+    s39_event/ — Campus Events
+    s40_ticket/ — Complaint Desk
+    s41_summary/ — College Reports
+  include/ — umbrella header and database types
+  sql/ — canonical dependency-ordered shared schemas
+  src/ — shared main, database, utilities, report dispatcher
+  tests/ — integration journey and module suite dispatch
+  tools/ — schema generator
+  docs/ — integration map, validation and limitations
+  Makefile — combined build manifest
+
+Every module folder includes its own header, core, reports, test, MySQL and SQLite schema fragments, and README. Supplementary flow files exist where needed. Original supplied backend files are preserved in original/ subfolders.

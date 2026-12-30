@@ -1,0 +1,8 @@
+-- Module 30: Examination Planning. Shared college_lab schema fragment.
+-- Do not execute this independently: use root sql/setup.sql or sql/setup_sqlite.sql
+-- to initialize all tables in foreign-key dependency order.
+CREATE TABLE IF NOT EXISTS exams (id INTEGER PRIMARY KEY AUTOINCREMENT, offering_id INT NOT NULL REFERENCES offerings(id), starts_at DATETIME NOT NULL, ends_at DATETIME NOT NULL, duration_min INT NOT NULL, max_marks INT NOT NULL CHECK(max_marks>0), threshold INT NOT NULL CHECK(threshold BETWEEN 0 AND 100), status VARCHAR(20) DEFAULT 'draft', version_no INT DEFAULT 0);
+CREATE TABLE IF NOT EXISTS exam_rooms (id INTEGER PRIMARY KEY AUTOINCREMENT, exam_id INT NOT NULL REFERENCES exams(id), room VARCHAR(64) NOT NULL, capacity INT NOT NULL CHECK(capacity>0), faculty_id INT NOT NULL REFERENCES faculty(id), UNIQUE(exam_id,room), UNIQUE(exam_id,faculty_id));
+CREATE TABLE IF NOT EXISTS candidates (id INTEGER PRIMARY KEY AUTOINCREMENT, exam_id INT NOT NULL REFERENCES exams(id), student_id INT NOT NULL REFERENCES students(id), room_id INT REFERENCES exam_rooms(id), seat INT, status VARCHAR(20) NOT NULL, UNIQUE(exam_id,student_id), UNIQUE(room_id,seat));
+CREATE TABLE IF NOT EXISTS roster_versions (id INTEGER PRIMARY KEY AUTOINCREMENT, exam_id INT NOT NULL REFERENCES exams(id), version_no INT NOT NULL, starts_at DATETIME NOT NULL, ends_at DATETIME NOT NULL, published_at DATETIME DEFAULT CURRENT_TIMESTAMP, UNIQUE(exam_id,version_no));
+CREATE TABLE IF NOT EXISTS roster_members (id INTEGER PRIMARY KEY AUTOINCREMENT, version_id INT NOT NULL REFERENCES roster_versions(id), student_id INT NOT NULL REFERENCES students(id), room_id INT REFERENCES exam_rooms(id), seat INT, status VARCHAR(20) NOT NULL);

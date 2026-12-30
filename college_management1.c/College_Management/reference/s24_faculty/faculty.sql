@@ -1,0 +1,7 @@
+-- Module 24: Faculty Records. Shared college_lab schema fragment.
+-- Do not execute this independently: use root sql/setup.sql or sql/setup_sqlite.sql
+-- to initialize all tables in foreign-key dependency order.
+CREATE TABLE IF NOT EXISTS faculty (id INT AUTO_INCREMENT PRIMARY KEY, code VARCHAR(32) NOT NULL UNIQUE, name VARCHAR(120) NOT NULL, department_id INT NOT NULL, qualification VARCHAR(120) NOT NULL, hour_limit INT NOT NULL CHECK(hour_limit BETWEEN 1 AND 60), status VARCHAR(20) DEFAULT 'active', FOREIGN KEY (department_id) REFERENCES departments(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS teaching (id INT AUTO_INCREMENT PRIMARY KEY, faculty_id INT NOT NULL, course_id INT NOT NULL, term VARCHAR(32) NOT NULL, hours_week INT NOT NULL CHECK(hours_week>0), UNIQUE(faculty_id,course_id,term), FOREIGN KEY (faculty_id) REFERENCES faculty(id), FOREIGN KEY (course_id) REFERENCES courses(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS unavailable (id INT AUTO_INCREMENT PRIMARY KEY, faculty_id INT NOT NULL, day_on DATE NOT NULL, reason VARCHAR(255) NOT NULL, UNIQUE(faculty_id,day_on), FOREIGN KEY (faculty_id) REFERENCES faculty(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS faculty_changes (id INT AUTO_INCREMENT PRIMARY KEY, faculty_id INT NOT NULL, detail VARCHAR(255) NOT NULL, changed_at DATETIME DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (faculty_id) REFERENCES faculty(id)) ENGINE=InnoDB;

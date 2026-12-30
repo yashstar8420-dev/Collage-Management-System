@@ -1,0 +1,9 @@
+-- Module 38: Placement Drives. Shared college_lab schema fragment.
+-- Do not execute this independently: use root sql/setup.sql or sql/setup_sqlite.sql
+-- to initialize all tables in foreign-key dependency order.
+CREATE TABLE IF NOT EXISTS drives (id INT AUTO_INCREMENT PRIMARY KEY, employer VARCHAR(120) NOT NULL, title VARCHAR(120) NOT NULL, deadline DATE NOT NULL, term VARCHAR(32) NOT NULL, min_pct INT NOT NULL CHECK(min_pct BETWEEN 0 AND 100)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS drive_depts (id INT AUTO_INCREMENT PRIMARY KEY, drive_id INT NOT NULL, department_id INT NOT NULL, UNIQUE(drive_id,department_id), FOREIGN KEY (drive_id) REFERENCES drives(id), FOREIGN KEY (department_id) REFERENCES departments(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS applications_jobs (id INT AUTO_INCREMENT PRIMARY KEY, drive_id INT NOT NULL, student_id INT NOT NULL, status VARCHAR(20) DEFAULT 'applied', UNIQUE(drive_id,student_id), FOREIGN KEY (drive_id) REFERENCES drives(id), FOREIGN KEY (student_id) REFERENCES students(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS interview_slots (id INT AUTO_INCREMENT PRIMARY KEY, drive_id INT NOT NULL, slot DATETIME NOT NULL, capacity INT NOT NULL CHECK(capacity>0), UNIQUE(drive_id,slot), FOREIGN KEY (drive_id) REFERENCES drives(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS rounds_log (id INT AUTO_INCREMENT PRIMARY KEY, application_id INT NOT NULL, stage VARCHAR(20) NOT NULL, slot INT, outcome VARCHAR(20) NOT NULL, capacity INT, at_time DATETIME DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (application_id) REFERENCES applications_jobs(id), FOREIGN KEY (slot) REFERENCES interview_slots(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS career_offers (id INT AUTO_INCREMENT PRIMARY KEY, application_id INT NOT NULL UNIQUE, status VARCHAR(20) DEFAULT 'pending', FOREIGN KEY (application_id) REFERENCES applications_jobs(id)) ENGINE=InnoDB;
